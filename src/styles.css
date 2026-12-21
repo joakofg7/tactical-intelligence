@@ -18,3 +18,9 @@ header p { max-width: 760px; color: #b5c9c6; font-size: 15px; line-height: 1.6; 
 footer { margin-top: 24px; color: #b5c9c6; border-top: 1px solid #294348; padding: 16px 0; font-size: 12px; }
 button:focus-visible, a:focus-visible, select:focus-visible, [tabindex]:focus-visible { outline: 2px solid #c0ed78; outline-offset: 3px; }
 @media (max-width: 540px) { .shell { padding: 16px 12px 24px; } nav { padding-bottom: 16px; } .nav-actions { gap: 8px; } }
+
+/* Match the portfolio's subtle hover motion without moving touch controls. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .shell button { transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  .shell button:not(:disabled):hover { transform: translateY(-2px) scale(1.02); }
+}
